@@ -1,40 +1,37 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
 
-@app.get("/health")
+class calcinput(BaseModel):
+    a:int
+    b:int
+
+@app.post("/")
+def home():
+    return {"Welcome to FastAPI"}
+
+
+@app.post("/health")
 def health():
-    return {
-        "message": "Everything is Fine"
-    }
+    return {"Application is running"}
+
 
 @app.post("/add")
-def addition(a:int ,b:int):
-    return {
-        "result": a + b
-    }
+def add(data:calcinput):
+    return {"addition": data.a + data.b}
 
-@app.post("/subtract")
-def addition(a:int ,b:int):
-    return {
-        "result": a - b
-    }
 
-@app.post("/multiply")
-def addition(a:int ,b:int):
-    return {
-        "result": a * b
-    }
+@app.post("/mul")
+def mul(data:calcinput):
+    return {"multiplication": data.a * data.b}
 
-@app.post("/division")
-def addition(a:int ,b:int):
-    if b == 0:
-        return{
-            "result": "ERROR: ZeroDivisionError"
-        }
-    else:
 
-        return {
-        
-        "result": a / b
-    }
+@app.post("/sub")
+def mul(data:calcinput):
+    return {"Substraction": data.a - data.b}
+
+
+@app.post("/div")
+def mul(data:calcinput):
+    return {"Division":data.a // data.b}

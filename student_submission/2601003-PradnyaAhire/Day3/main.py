@@ -45,6 +45,8 @@ def update():
         )
     cursor = connection.cursor(dictionary =True)
     cursor.execute("UPDATE student SET email = 'abc123@gmail.com' WHERE id = 2")
+    connection.commit()
+
     cursor.execute("SELECT * FROM student")
 
     students = cursor.fetchall()
@@ -64,6 +66,7 @@ def delete():
         )
     cursor = connection.cursor(dictionary =True)
     cursor.execute("DELETE from student WHERE id = 5")
+    connection.commit()
     cursor.execute("SELECT * FROM student")
     students = cursor.fetchall()
     cursor.close()
